@@ -23,7 +23,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         generationConfig: { temperature: 0.3, maxOutputTokens: 240 },
       }),
     });
-    if (!response.ok) return res.status(502).json({ error: 'BOJI could not answer right now. Please retry.' });
+    if (!response.ok) return res.status(502).json({ error: `Gemini rejected the request (HTTP ${response.status}). Check the key, model access, and quota, then retry.` });
     const result: unknown = await response.json();
     if (!result || typeof result !== 'object' || !('candidates' in result)) return res.status(502).json({ error: 'BOJI returned an invalid response.' });
     const candidates = result.candidates;
