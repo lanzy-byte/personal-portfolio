@@ -1,5 +1,4 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { PROJECTS } from '../src/data/projects';
 
 const knowledge = `Lanze Victor M. Pedrezuela (Lanzyyy) is a developer who builds software and hardware/electronics projects. He works as a freelance developer under BuildMindz and teaches future IT professionals at college. Confirmed skills include React Native, React.js, TypeScript, Laravel, Django, MySQL, Firebase, Supabase, and SQLite. Portfolio projects include a school COHE POS project built in NetBeans and deployed in one store for testing. Other project descriptions are available only when supplied by the visitor-facing portfolio.`;
 const fallback = "I don't have that info, but you can ask Lanze directly via the contact form.";
@@ -13,7 +12,7 @@ function answerFromKnowledge(question: string): string | null {
     return 'Lanze says he works with React Native, React.js, TypeScript, Laravel, Django, MySQL, Firebase, Supabase, and SQLite.';
   }
   if (/\b(project|projects|portfolio work)\b/.test(q)) {
-    return PROJECTS.map((project) => `• ${project.title}: ${project.description}`).join('\n');
+    return 'Selected portfolio projects include a school COHE POS project built with NetBeans and tested in one store, web software projects, and electronics work. Ask about COHE for its confirmed details.';
   }
   if (/\b(buildmindz|freelance|teacher|teaching|professor|college)\b/.test(q)) {
     return 'Lanze does freelance development under BuildMindz and teaches future IT professionals at college.';
