@@ -55,9 +55,26 @@ function App() {
           <p className="mt-2 text-slate-300">Technologies I use across software and electronics projects.</p>
           <div className="mt-5 flex flex-wrap gap-2">{TECHNICAL_SKILLS.map((skill) => <span key={skill} className="project-tag px-3 py-2 text-sm">{skill}</span>)}</div>
         </section>
-        <section id="now" className="reveal rounded-3xl border border-white/10 bg-slate-950/60 p-6 sm:p-8">
-          <h2 className="text-3xl font-bold">Now</h2>
-          <p className="mt-2 text-slate-300">Currently improving my portfolio layout and continuing to build practical software and hardware projects.</p>
+        <section id="now" className="now-section reveal">
+          <div className="now-heading">
+            <div>
+              <p className="now-eyebrow"><span aria-hidden="true" /> Current chapter</p>
+              <h2>Building and teaching, side by side.</h2>
+            </div>
+            <p className="now-intro">I’m continuing my freelance development work while teaching IT students. Both roles keep me close to the craft and to the next generation of technology professionals.</p>
+          </div>
+          <div className="now-roles">
+            <article className="now-role-card">
+              <span className="now-role-index">01 / Freelance</span>
+              <h3>Freelance developer</h3>
+              <p>I take on development work and build practical software solutions, bringing care to both the engineering and the experience people use.</p>
+            </article>
+            <article className="now-role-card">
+              <span className="now-role-index">02 / Education</span>
+              <h3>Teaching IT students</h3>
+              <p>I teach IT students and help them strengthen the technical skills and problem-solving habits they’ll carry into the profession.</p>
+            </article>
+          </div>
         </section>
         <ContactSection />
       </main>

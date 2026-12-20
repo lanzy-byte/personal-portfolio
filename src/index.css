@@ -84,6 +84,17 @@ h1, h2 { text-wrap: balance; }
 .project-card { overflow: hidden; border-color: var(--line); border-radius: 1rem; background: var(--surface); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .project-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
 .project-tag { border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); border-radius: .5rem; background: color-mix(in srgb, var(--accent) 7%, transparent); padding: .22rem .55rem; color: var(--accent); font-size: .72rem; font-weight: 600; }
+.now-section { display: grid; gap: 2rem; border: 1px solid var(--line); border-radius: 1.5rem; background: color-mix(in srgb, var(--surface) 92%, transparent); padding: clamp(1.5rem, 4vw, 2.75rem); }
+.now-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .75fr); align-items: end; gap: 2rem; }
+.now-eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0 0 .85rem; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.now-eyebrow span { width: .5rem; height: .5rem; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent); }
+.now-heading h2 { max-width: 17ch; margin: 0; font-size: clamp(1.85rem, 4vw, 3.25rem); line-height: 1.12; }
+.now-intro { max-width: 43ch; margin: 0; color: var(--muted); }
+.now-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.now-role-card { min-height: 12rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface-raised); padding: clamp(1.2rem, 3vw, 1.7rem); }
+.now-role-index { color: var(--accent); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.now-role-card h3 { margin: 1.3rem 0 .45rem; font-size: 1.25rem; letter-spacing: -.035em; }
+.now-role-card p { max-width: 48ch; margin: 0; color: var(--muted); font-size: .95rem; }
 .accent { color: var(--accent); }
 .reveal { opacity: 1; transform: translateY(0); transition: opacity 420ms ease, transform 420ms ease; }
 .img-hover-zoom:hover img { transform: scale(1.035); }
@@ -121,4 +132,11 @@ html, body, .site-shell { transition: background-color .28s ease, color .28s eas
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 720px) {
+  .now-heading { grid-template-columns: 1fr; gap: 1rem; }
+  .now-heading h2 { max-width: 19ch; }
+  .now-roles { grid-template-columns: 1fr; }
+  .now-role-card { min-height: auto; }
 }
