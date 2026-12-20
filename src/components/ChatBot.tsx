@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { CV_TEXT, FAQS, TECHNICAL_SKILLS, SOFT_SKILLS, CERTIFICATIONS, CONTACT, THESIS_SHORT, THESIS_LONG } from '../data/cv';
-import { PROJECTS } from '../data/projects';
+import { FAQS } from '../data/cv';
 
 type Message = { from: 'bot' | 'user'; text: string };
 
@@ -11,59 +10,14 @@ type DragState = {
   offsetY: number;
 };
 
-function findAnswer(question: string) {
-  const q = question.toLowerCase();
-  // simple keyword-based heuristics
-  if (/email|contact|mail/.test(q)) {
-    const m = CV_TEXT.match(/[\w.-]+@\w+\.\w+/);
-    return m ? `Email: ${m[0]}` : "I couldn't find an email in the CV.";
-  }
-  if (/phone|contact|099|\d{9,}/.test(q)) {
-    const m = CV_TEXT.match(/0\d{9,}/);
-    return m ? `Phone: ${m[0]}` : "I couldn't find a phone number in the CV.";
-  }
-  if (/technical\s*skills/i.test(q) || /what\s+are\s+.*technical/i.test(q)) {
-    return TECHNICAL_SKILLS.map(s => `- ${s}`).join('\n');
-  }
-  if (/soft\s*skills/i.test(q) || /what\s+are\s+.*soft/i.test(q)) {
-    return SOFT_SKILLS.map(s => `- ${s}`).join('\n');
-  }
-  if (/certificat/i.test(q)) {
-    return CERTIFICATIONS.map(c => `- ${c}`).join('\n');
-  }
-  if (/project|projects|list projects/i.test(q)) {
-    return PROJECTS.map(p => `- ${p.title}: ${p.description}`).join('\n');
-  }
-  if (/what\s+is\s+lanze\s*'?s?\s*thesis/i.test(q) || /what\s+is\s+lanze\s+thesis/i.test(q) || (q.includes('lanze') && q.includes('thesis'))) {
-    return THESIS_SHORT;
-  }
-  if (/what\s+is\s+it\s+all\s+about|what\s+is\s+it\s+about/i.test(q) || /what\s+is\s+the\s+thesis\s+about/i.test(q) || (q.includes('thesis') && q.includes('about'))) {
-    return THESIS_LONG;
-  }
-  if (/education|study|university|school|degree/.test(q)) {
-    const m = CV_TEXT.match(/Southern\s+Luzon[\s\S]*?\n/);
-    return m ? `Education: ${m[0].trim()}` : "No education details found.";
-  }
-  if (/experience|intern|freelance|work/.test(q)) {
-    // return a few lines that mention experience
-    const lines = CV_TEXT.split('\n').filter((l) => /Intern|Freelance|Developed|Managed/i.test(l));
-    return lines.length ? lines.slice(0, 6).join(' ') : "No work experience details found.";
-  }
-
-  // fallback: find sentences matching keywords from query
-  const sentences = CV_TEXT.split(/(?<=[.?!\n])\s+/).map(s => s.trim()).filter(Boolean);
-  let best = sentences.find(s => q.split(/\s+/).some(w => w && s.toLowerCase().includes(w)));
-  if (best) return best;
-
-  return "Sorry — I couldn't find a clear answer in the CV. Try one of the FAQs below.";
-}
-
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { from: 'bot', text: "Hi — I'm BOJI. Ask me anything about Lanze's CV or pick a FAQ." }
   ]);
   const [value, setValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const [iconPosition, setIconPosition] = useState({ x: 0, y: 0 });
   const [isIconDragging, setIsIconDragging] = useState(false);
@@ -107,17 +61,29 @@ export default function ChatBot() {
     };
   }, []);
 
-  function send(q: string) {
-    if (!q.trim()) return;
+  async function send(q: string) {
+    const prompt = q.trim();
+    if (!prompt || isLoading) return;
     const userMsg: Message = { from: 'user', text: q };
     setMessages(m => [...m, userMsg]);
     setValue('');
-    // simulate thinking
-    setTimeout(() => {
-      const answer = findAnswer(q);
-      const botMsg: Message = { from: 'bot', text: answer };
-      setMessages(m => [...m, botMsg]);
-    }, 300);
+    setIsLoading(true);
+    setError('');
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: prompt }),
+      });
+      const result: unknown = await response.json();
+      if (!response.ok || !result || typeof result !== 'object' || !('answer' in result) || typeof result.answer !== 'string') {
+        throw new Error(result && typeof result === 'object' && 'error' in result && typeof result.error === 'string' ? result.error : 'BOJI could not answer. Please retry.');
+      }
+      setMessages(m => [...m, { from: 'bot', text: result.answer as string }]);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'BOJI could not answer. Please retry.');
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -158,7 +124,7 @@ export default function ChatBot() {
                 </div>
                 <div>
                   <div className="font-semibold">BOJI — Resume assistant</div>
-                  <div className="text-xs text-slate-400">Answers based on the uploaded CV</div>
+                  <div className="text-xs text-slate-400">Answers grounded in Lanze’s portfolio details</div>
                 </div>
               </div>
               <div className="flex gap-2">
@@ -173,6 +139,8 @@ export default function ChatBot() {
                   <div className={`${m.from === 'bot' ? 'bg-white/10 text-slate-100' : 'bg-sky-400 text-slate-900'} max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed`}>{m.text}</div>
                 </div>
               ))}
+              {isLoading && <p className="text-sm text-slate-400" role="status">BOJI is thinking…</p>}
+              {error && <p className="text-sm text-rose-300" role="alert">{error}</p>}
               <div ref={bottomRef} />
             </div>
 
@@ -180,11 +148,13 @@ export default function ChatBot() {
               <input
                 value={value}
                 onChange={e => setValue(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter') send(value); }}
+                onKeyDown={e => { if (e.key === 'Enter') void send(value); }}
+                maxLength={1200}
+                aria-label="Ask BOJI a question"
                 placeholder="Ask about education, skills, experience..."
                 className="flex-1 rounded-2xl border border-white/10 bg-slate-950/90 px-4 py-3 text-sm outline-none"
               />
-              <button onClick={() => send(value)} className="rounded-2xl bg-sky-400 px-4 py-3 font-semibold text-slate-900">Send</button>
+              <button onClick={() => void send(value)} disabled={isLoading || !value.trim()} className="rounded-2xl bg-sky-400 px-4 py-3 font-semibold text-slate-900 disabled:opacity-50">{isLoading ? 'Thinking…' : 'Send'}</button>
             </div>
 
             <div className="mt-4 space-y-2">

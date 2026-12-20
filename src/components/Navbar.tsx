@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links = [['Home', '#home'], ['Projects', '#projects'], ['About', '#about'], ['Skills', '#skills'], ['Now', '#now'], ['Contact', '#contact']];
   return (
     <header className="sticky top-0 z-40 border-b border-white/6 bg-slate-950/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 md:px-10 lg:px-12">
@@ -9,11 +11,9 @@ export default function Navbar() {
           <span className="sr-only">Lanze Pedrezuela</span>
         </div>
 
-        <nav className="flex items-center gap-6 text-sm text-slate-300">
-          <a href="#home" className="transition hover:text-white">Home</a>
-          <a href="#projects" className="transition hover:text-white">Projects</a>
-          <a href="#about" className="transition hover:text-white">About</a>
-          <a href="#contact" className="rounded-full border border-white/10 bg-white/5 px-4 py-2 transition hover:bg-white/10 hover:text-white">Contact</a>
+        <button type="button" className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white md:hidden" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? 'Close' : 'Menu'}</button>
+        <nav id="site-navigation" aria-label="Main navigation" className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-1 border-b border-white/10 bg-slate-950/95 p-4 text-sm text-slate-300 backdrop-blur-xl md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0`}>
+          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className={`rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-white ${label === 'Contact' ? 'md:border md:border-white/10 md:bg-white/5' : ''}`}>{label}</a>)}
         </nav>
       </div>
     </header>

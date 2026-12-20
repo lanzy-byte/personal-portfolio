@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import SectionHeading from './SectionHeading';
 import { Link } from 'react-router-dom';
 
@@ -19,6 +19,15 @@ type Props = {
 };
 
 export default function ProjectsSection({ projects, activeIndex, currentProject, goToProject, previousProject, nextProject }: Props) {
+  const [filter, setFilter] = useState('All');
+  const categories = ['All', 'Web', 'Desktop', 'Hardware'];
+  const visibleProjects = projects.filter((project) => {
+    if (filter === 'All') return true;
+    const text = `${project.title} ${project.description} ${project.stack.join(' ')}`.toLowerCase();
+    if (filter === 'Desktop') return /pos|inventory|java|netbeans|desktop/.test(text);
+    if (filter === 'Hardware') return /electronics|signboard|hardware|android/.test(text);
+    return /web|react|firebase|leaflet|html/.test(text) && !/electronics|signboard/.test(text);
+  });
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const isDown = useRef(false);
   const startX = useRef(0);
@@ -67,6 +76,9 @@ export default function ProjectsSection({ projects, activeIndex, currentProject,
       </div>
 
       <div className="rounded-[2rem] border border-white/10 bg-slate-950/60 p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
+        <div className="mb-4 flex flex-wrap gap-2" aria-label="Filter projects">
+          {categories.map((category) => <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)} className={`rounded-full border px-4 py-2 text-sm ${filter === category ? 'border-sky-300 bg-sky-300 text-slate-950' : 'border-white/15 text-slate-200 hover:bg-white/10'}`}>{category}</button>)}
+        </div>
         <div className="mb-4 text-sm text-slate-400">Drag card to browse 👆</div>
         <div
           ref={scrollerRef}
@@ -74,7 +86,7 @@ export default function ProjectsSection({ projects, activeIndex, currentProject,
           onMouseMove={onMouseMove}
           className="no-scrollbar flex cursor-grab gap-6 overflow-x-auto py-6"
         >
-          {projects.map((project) => {
+          {visibleProjects.map((project) => {
             const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
             return (
               <Link key={project.title} to={`/projects/${slug}`} className="block">

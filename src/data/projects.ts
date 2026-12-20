@@ -54,20 +54,14 @@ export const PROJECTS = [
     stack: ['Android Studio', 'C++', 'Java', 'XML']
   },
   {
-    title: 'Point of Sale and Inventory Management System',
-    description: 'A comprehensive system for managing point of sale operations and inventory tracking.',
+    title: 'COHE POS and Inventory System',
+    description: 'A school project built in NetBeans and deployed in one store for testing.',
     slug: 'pos-inventory-system - Commissioned Project',
-    role: 'Software developer — Java desktop',
-    timeline: 'Jun 2021 — Oct 2021',
-    problem: 'Small business operations needed a more organized way to manage sales transactions and stock levels without relying on manual records.',
-    approach: [
-      'Analyze transaction and inventory workflows',
-      'Design an intuitive desktop UI for store staff',
-      'Build core modules for sales, inventory, and reporting',
-      'Connect the system to a local database for persistent records',
-      'Refine features based on usability feedback'
-    ],
-    outcome: 'Improved transaction handling and inventory visibility while reducing manual bookkeeping effort.',
+    role: 'School project — NetBeans',
+    timeline: 'School project; tested in one store',
+    problem: 'Project details beyond its school-project scope and store testing have not been provided.',
+    approach: ['Built using NetBeans', 'Deployed in one store for testing'],
+    outcome: 'Tested in one store.',
     image: '/project4.jpg',
     stack: ['SceneBuilder', 'NETbeans', 'Laragon', 'MySQL', 'XML']
   },
