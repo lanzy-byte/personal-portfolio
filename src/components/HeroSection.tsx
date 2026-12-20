@@ -20,9 +20,9 @@ export default function HeroSection() {
 
       <div className="order-1 relative flex items-center justify-center lg:order-2">
         <div className="relative mx-auto h-44 w-44 sm:h-56 sm:w-56 lg:h-[420px] lg:w-[320px]">
-          <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_top_left,rgba(242,240,231,0.12),transparent_30%),linear-gradient(145deg,rgba(213,230,154,0.12),rgba(217,148,112,0.08),rgba(28,34,28,0.9))]" />
-          <div className="absolute -top-4 -right-4 h-20 w-20 rounded-full bg-amber-200/10 blur-3xl" />
-          <div className="absolute -bottom-4 -left-4 h-20 w-20 rounded-full bg-emerald-200/10 blur-3xl" />
+          <div className="portrait-backdrop absolute inset-0 rounded-[2rem]" />
+          <div className="theme-glow-warm absolute -top-4 -right-4 h-20 w-20 rounded-full blur-3xl" />
+          <div className="theme-glow-accent absolute -bottom-4 -left-4 h-20 w-20 rounded-full blur-3xl" />
 
           <button
             type="button"
@@ -31,13 +31,13 @@ export default function HeroSection() {
             style={{ perspective: '1200px' }}
             aria-label="Flip portrait card"
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-lime-200/10 via-transparent to-orange-200/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 lg:rounded-[1.5rem]" />
+            <div className="portrait-hover absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 lg:rounded-[1.5rem]" />
             <div
               className="relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
               style={{ transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
             >
               <div className="absolute inset-0 overflow-hidden rounded-full lg:rounded-[1.25rem]" style={{ backfaceVisibility: 'hidden' }}>
-                <div className="absolute inset-0" style={{ background: 'radial-gradient(circle, rgba(213,230,154,0.08), transparent 60%)' }} />
+                <div className="portrait-shine absolute inset-0" />
                 <img
                   src="/profile.jpg"
                   alt="Lanze Pedrezuela portrait"
